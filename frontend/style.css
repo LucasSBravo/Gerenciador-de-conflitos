@@ -1,0 +1,416 @@
+/* Reset básico e fontes */
+body {
+    padding: 0;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+    background-color: #1A202C;
+    /* Fundo principal escuro */
+    color: #E2E8F0;
+    /* Cor de texto principal clara */
+}
+
+.container {
+    display: flex;
+    width: 100%;
+}
+
+/* Painel Lateral */
+#side-panel {
+    width: 350px;
+    background-color: #2D3748;
+    /* Fundo do painel ligeiramente mais claro */
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+    border-right: 1px solid #4A5568;
+}
+
+#side-panel h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #3182CE;
+    /* Cor de destaque azul */
+    color: #FFFFFF;
+    /* Títulos a branco */
+}
+
+/* Mapa */
+#map {
+    flex-grow: 1;
+    height: 100%;
+}
+
+/* Controlos de Filtro */
+.filter-container {
+    background-color: #1A202C;
+    /* Fundo dos controlos igual ao principal */
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #4A5568;
+}
+
+.input-group {
+    margin-top: 15px;
+}
+
+.input-group:first-child {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: #A0AEC0;
+    /* Cor de texto das etiquetas */
+}
+
+select,
+input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: #2D3748;
+    color: #E2E8F0;
+    border: 1px solid #4A5568;
+    border-radius: 4px;
+}
+
+/* Lista de Resultados */
+hr {
+    border-color: #4A5568;
+    margin: 25px 0;
+}
+
+#results-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#results-list li {
+    padding: 12px;
+    border-bottom: 1px solid #4A5568;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Novo estilo para o item da lista quando destacado */
+#results-list li.highlighted {
+    background-color: #4A5568;
+    /* A mesma cor do hover para consistência */
+}
+
+#results-list li b {
+    display: block;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    color: #FFFFFF;
+}
+
+#results-list li span {
+    font-size: 0.9em;
+    color: #A0AEC0;
+}
+
+/* Estilo para o novo botão */
+#apply-filters-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #3182CE;
+    /* Cor de destaque azul */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#apply-filters-btn:hover {
+    background-color: #2B6CB0;
+    /* Azul um pouco mais escuro ao passar o rato */
+}
+
+/* --- Estilos para o Popup Personalizado do Mapa --- */
+/* (Este bloco não estava a ser usado, mas mantenho-o caso queira usar no futuro) */
+.custom-popup .mapboxgl-popup-content {
+    color: #2d3748;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.custom-popup .mapboxgl-popup-content h3 {
+    color: #3182CE;
+}
+
+.custom-popup .mapboxgl-popup-content strong {
+    color: #1a202c;
+}
+
+/* --- Estilos do Modal (Painel de Clique) --- */
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 50;
+    transition: opacity 0.3s ease-in-out;
+}
+
+#info-panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    background-color: rgba(30, 30, 42, 0.95);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    border: 1px solid #555;
+    padding: 25px;
+    padding-top: 45px;
+    color: #ddd;
+    overflow-y: auto;
+    z-index: 51;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+#info-panel.hidden {
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 2em;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.close-button:hover {
+    color: #fff;
+}
+
+#info-panel h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #00aaff;
+}
+
+.info-item {
+    margin-bottom: 20px;
+}
+
+.info-item strong {
+    color: #eaeaea;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+    font-weight: 700;
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+}
+
+.info-item p {
+    color: #aaa;
+    line-height: 1.5;
+}
+
+/* --- Estilos da Lista de Notícias no Modal --- */
+#news-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.news-item-card {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.news-item-card img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 15px;
+    border: 1px solid #555;
+    background-color: #444;
+    /* Fundo para imagens em falta */
+}
+
+.news-item-card .news-text h4 {
+    font-size: 1em;
+    font-weight: 600;
+    color: #ccc;
+    margin: 0 0 5px 0;
+}
+
+.news-item-card .news-text a {
+    font-size: 0.8em;
+    color: #77aaff;
+    /* Cor de link mais visível */
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.news-item-card .news-text a:hover {
+    color: #99ccff;
+    text-decoration: underline;
+}
+
+/* ==========================================================
+MELHORIA 3: SKELETON LOADING (CÓDIGO CORRIGIDO)
+==========================================================
+*/
+
+/* Animação de pulsação */
+@keyframes pulse {
+    0% {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    50% {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    100% {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Classe base do esqueleto */
+.skeleton {
+    animation: pulse 1.5s infinite ease-in-out;
+    border-radius: 4px;
+    user-select: none;
+    /* Evita que o texto 'fantasma' seja selecionado */
+}
+
+/* Linha de texto esqueleto */
+.skeleton-line {
+    height: 1.1em;
+    /* Altura da linha de texto */
+    margin-bottom: 0.5em;
+}
+
+/* Para a lista de resultados no painel lateral */
+#results-list .skeleton-item {
+    padding: 10px 5px;
+    border-bottom: 1px solid #444;
+}
+
+/* Cartão de notícia esqueleto (no modal) */
+.skeleton-card {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+}
+
+.skeleton-card-img {
+    width: 80px;
+    height: 60px;
+    margin-right: 15px;
+    border-radius: 5px;
+}
+
+.skeleton-card-text {
+    flex: 1;
+}
+
+/* ==========================================================
+MELHORIA 2: ESTILOS PARA FILTRO DE DATA (CÓDIGO CORRIGIDO)
+==========================================================
+*/
+
+/* Ajusta os inputs de data para o tema escuro */
+input[type="date"] {
+    background-color: #555;
+    color: #eee;
+    border: 1px solid #777;
+    padding: 8px;
+    border-radius: 4px;
+    font-family: inherit;
+    width: 100%;
+}
+
+/* Altera a cor do ícone do calendário (pode variar por navegador) */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+.toggle-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.toggle-btn:hover {
+  background: rgba(255,69,0,0.8);
+}
+
+.legend {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  z-index: 10;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend .gradient-bar {
+  width: 120px;
+  height: 12px;
+  background: linear-gradient(
+    to right,
+    rgb(33,102,172),
+    rgb(103,169,207),
+    rgb(209,229,240),
+    rgb(253,219,199),
+    rgb(239,138,98),
+    rgb(178,24,43)
+  );
+  border-radius: 6px;
+}
+.hidden {
+  display: none !important;
+}
+

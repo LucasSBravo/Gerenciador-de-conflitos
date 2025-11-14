@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Dashboard 3D de Conflitos Globais</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div id="side-panel">
+      <h2>Filtros</h2>
+
+      <div class="filter-container">
+        <div class="input-group">
+          <label for="filter-type">Tipo:</label>
+          <select id="filter-type">
+            <option value="todos">Todos</option>
+            <option value="Conflito Estatal">Conflito Estatal</option>
+            <option value="Conflito Não-Estatal">Conflito Não-Estatal</option>
+            <option value="Violência Unilateral">Violência Unilateral</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="filter-country">País:</label>
+          <input id="filter-country" type="text" placeholder="Digite um país..." />
+        </div>
+
+        <div class="input-group">
+          <label for="filter-version">Versão UCDP:</label>
+          <select id="filter-version">
+            <option value="25.1" selected>25.1 (Anual - dados até 2023)</option>
+            <option value="25.0.8">25.0.8 (Mensal - inclui 2025)</option>
+            <option value="25.0.7">25.0.7</option>
+            <option value="25.0.6">25.0.6</option>
+            <option value="25.0.5">25.0.5</option>
+            <option value="25.0.4">25.0.4</option>
+            <option value="25.0.3">25.0.3</option>
+            <option value="25.0.2">25.0.2</option>
+            <option value="25.0.1">25.0.1</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="filter-start-date">Data Início:</label>
+          <input id="filter-start-date" type="date" />
+        </div>
+
+        <div class="input-group">
+          <label for="filter-end-date">Data Fim:</label>
+          <input id="filter-end-date" type="date" />
+        </div>
+
+        <div class="input-group">
+          <button id="apply-filters-btn">Aplicar Filtros</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="map">
+      <button id="toggle-heatmap" class="toggle-btn">🔥 Mapa de Calor</button>
+    </div>
+  </div>
+
+  <!-- Backdrop + Modal -->
+  <div id="modal-backdrop" class="hidden"></div>
+  <div id="info-panel" class="hidden">
+    <button id="close-info-panel" class="close-button" aria-label="Fechar">&times;</button>
+    <h2 id="modal-title">Detalhes do Conflito</h2>
+
+    <div class="info-item"><strong>País</strong><p id="info-pais"></p></div>
+    <div class="info-item"><strong>Tipo</strong><p id="info-tipo"></p></div>
+    <div class="info-item"><strong>Data</strong><p id="info-data"></p></div>
+    <div class="info-item"><strong>Fatalidades</strong><p id="info-intensidade"></p></div>
+    <div class="info-item"><strong>Resumo</strong><p id="info-summary"></p></div>
+
+    <div class="info-item" id="info-link-row">
+      <strong>Fonte</strong>
+      <p><a id="info-link" href="#" target="_blank" rel="noopener noreferrer">Abrir notícia</a></p>
+    </div>
+  </div>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
